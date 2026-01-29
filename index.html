@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Матрица судьбы — разбор по фото</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Онлайн-сервис</p>
+            <h1>Матрица судьбы</h1>
+          </div>
+          <div class="auth-actions">
+            <button id="registerBtn" class="ghost">Создать аккаунт</button>
+            <button id="loginBtn" class="ghost">Войти</button>
+            <div id="userBadge" class="user-badge hidden"></div>
+          </div>
+        </div>
+        <p class="subtitle">
+          Загружайте фото матрицы, выбирайте тип разбора и получайте структурированный отчет.
+        </p>
+        <div class="badges">
+          <span>Персонально</span>
+          <span>Совместимость</span>
+          <span>Разбор на год</span>
+        </div>
+        <nav class="nav-tabs">
+          <button class="tab active" data-section="analysis">Разбор</button>
+          <button class="tab" data-section="history">История</button>
+          <button class="tab" data-section="subscription">Подписка</button>
+          <button class="tab" data-section="account">Аккаунт</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card section-block" id="section-analysis">
+        <h2>1. Загрузите фото</h2>
+        <p class="muted">
+          Сервис подготовлен как демонстрационная версия. Сейчас он показывает разбор на основе
+          введенных данных, а не автоматическое считывание.
+        </p>
+        <div class="upload">
+          <input type="file" id="photoInput" accept="image/*" />
+          <div class="preview" id="preview">
+            <p>Предпросмотр появится здесь</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card section-block" id="section-matrix">
+        <h2>2. Данные матрицы</h2>
+        <p class="muted">
+          Можно вставить числа или описание матрицы вручную. Это ускорит разбор.
+        </p>
+        <textarea
+          id="matrixInput"
+          rows="5"
+          placeholder="Пример: 3 8 11 14 17 22 ..."
+        ></textarea>
+      </section>
+
+      <section class="card section-block" id="section-options">
+        <h2>3. Выберите тип разбора</h2>
+        <div class="grid">
+          <label class="option">
+            <input type="radio" name="analysisType" value="personal" checked />
+            <span>Персональный разбор</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="analysisType" value="compatibility" />
+            <span>Матрица совместимости</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="analysisType" value="year" />
+            <span>Разбор на год</span>
+          </label>
+        </div>
+
+        <div class="options" id="optionsBlock"></div>
+
+        <label class="field">
+          <span>Дополнительный вопрос (необязательно)</span>
+          <input type="text" id="customQuestion" placeholder="Например: как усилить финансы?" />
+        </label>
+
+        <button id="generateBtn">Сформировать разбор</button>
+      </section>
+
+      <section class="card result section-block" id="resultCard">
+        <h2>Результат разбора</h2>
+        <div id="resultContent" class="result-content">
+          <p class="muted">Здесь появится ваш отчет.</p>
+        </div>
+      </section>
+
+      <section class="card section-block hidden" id="section-history">
+        <h2>История разборов</h2>
+        <div id="historyContent" class="result-content">
+          <p class="muted">Пока нет сохраненных разборов.</p>
+        </div>
+      </section>
+
+      <section class="card section-block hidden" id="section-subscription">
+        <h2>Подписка</h2>
+        <p class="muted" id="planInfo">Ваш план: free</p>
+        <p class="muted" id="limitInfo">Осталось загрузок: 3</p>
+        <p class="muted" id="expiryInfo"></p>
+        <p class="notice" id="freeBusinessInfo"></p>
+        <label class="toggle">
+          <input type="checkbox" id="autoRenewToggle" checked />
+          <span>Автопродление включено</span>
+        </label>
+        <div class="price">$2.99 / месяц</div>
+        <button id="subscribeBtn">Оформить подписку</button>
+        <button id="cancelSubscriptionBtn" class="danger">Отменить подписку</button>
+        <p class="muted small" id="cancelInfo"></p>
+        <div class="divider"></div>
+        <h3>Оплата</h3>
+        <p class="muted small">
+          Это демо-форма. Для реального приема платежей нужен платежный провайдер и сервер.
+        </p>
+        <form id="paymentForm" class="form">
+          <select id="paymentMethod">
+            <option value="card">Карта</option>
+            <option value="paypal">PayPal</option>
+            <option value="applepay">Apple Pay</option>
+          </select>
+          <input type="text" id="cardName" placeholder="Имя на карте" />
+          <input type="text" id="cardNumber" placeholder="Номер карты" />
+          <div class="split">
+            <input type="text" id="cardExpiry" placeholder="MM/YY" />
+            <input type="text" id="cardCvv" placeholder="CVV" />
+          </div>
+          <button type="submit">Оплатить $2.99</button>
+          <p class="muted small" id="paymentStatus"></p>
+        </form>
+        <div class="divider"></div>
+        <h3>История подписок</h3>
+        <div id="subscriptionHistory" class="result-content">
+          <p class="muted">Нет записей.</p>
+        </div>
+      </section>
+
+      <section class="card section-block hidden" id="section-account">
+        <h2>Мой аккаунт</h2>
+        <p class="muted" id="accountEmail">Email: —</p>
+        <p class="muted" id="accountPlan">План: —</p>
+        <p class="muted" id="accountLimit">Осталось загрузок: —</p>
+
+        <div class="divider"></div>
+        <h3>FAQ</h3>
+        <div class="faq">
+          <div>
+            <strong>Почему нужен вход?</strong>
+            <p class="muted">История разборов и подписка сохраняются в аккаунте.</p>
+          </div>
+          <div>
+            <strong>Что делать, если числа не распознаны?</strong>
+            <p class="muted">Введите числа вручную — это повысит точность.</p>
+          </div>
+          <div>
+            <strong>Как работает лимит?</strong>
+            <p class="muted">Бесплатно доступно 3 загрузки, затем нужна подписка.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3>Поддержка</h3>
+        <form id="supportForm" class="form">
+          <input type="text" id="supportSubject" placeholder="Тема" />
+          <textarea id="supportMessage" rows="4" placeholder="Ваш вопрос"></textarea>
+          <p class="muted" id="supportStatus"></p>
+          <button type="submit">Отправить</button>
+        </form>
+
+        <div class="divider"></div>
+        <h3>Безопасность</h3>
+        <ul class="security-list">
+          <li>Используйте уникальный пароль.</li>
+          <li>Не передавайте доступ третьим лицам.</li>
+          <li>Проверяйте активные устройства.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Демо-версия: логика разбора и шаблоны готовы к интеграции с OCR и ИИ.</p>
+        <button id="logoutBtn" class="ghost hidden">Выйти из аккаунта</button>
+      </div>
+    </footer>
+
+    <div class="modal hidden" id="authModal">
+      <div class="modal-card">
+        <h3 id="authTitle">Создать аккаунт</h3>
+        <form id="authForm" class="form">
+          <input type="email" id="authEmail" placeholder="Email" required />
+          <input type="password" id="authPassword" placeholder="Пароль" required />
+          <p class="muted" id="authError"></p>
+          <button type="submit" id="authSubmit">Продолжить</button>
+        </form>
+        <button class="ghost" id="authClose">Закрыть</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
